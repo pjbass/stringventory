@@ -215,13 +215,18 @@ describe('instrumentService', () => {
       }
     });
     
-    const inst = await insServ.update(
-      TEST_USER, 
-      TEST_ID,
-      undefined,
-      undefined,
-      [],
-      TEST_QUERY);
+    try {
+      await insServ.update(
+          TEST_USER, 
+          TEST_ID,
+          undefined,
+          undefined,
+          [],
+          TEST_QUERY
+      );
+    } catch(error) {
+      expect(error)
+    }
     
     expect(prismaMock.instrument.update).not.toHaveBeenCalled();
   });

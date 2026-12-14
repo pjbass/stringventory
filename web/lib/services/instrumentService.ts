@@ -109,6 +109,10 @@ export async function update(
   features: string[],
   query: object): Promise<Instrument> {
   
+  if (!name && !purchased && features.length === 0) {
+    throw new Error("Nothing to update");
+  }
+  
   const owner = { connect: { id: userId } };
   
   // This one is for existing features...
@@ -135,7 +139,7 @@ export async function update(
   // Having this set to undefined rather than empty arrays should keep
   // old features from being overridden when the features array is
   // empty.
-  const ft = features ? {
+  const ft = features.length > 0 ? {
     connect: conF,
     create: nF,
   } : undefined;
