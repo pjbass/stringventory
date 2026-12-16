@@ -60,6 +60,27 @@ export async function update(
   name: string | undefined,
   description: string | undefined,
   query: object): Promise<PartType> {
+    
+  if(!(name || description)) {
+    throw new Error("'name' and 'description' are undefined: Nothing to update.");
+  }
+  
+  if (name) {
+    const ot = await prisma.partType.findFirst({
+      where: {
+        ownerId: userId,
+        name
+      }
+    });
+    
+    if (ot) {
+      if (ot.id !== typeId) {
+        throw new Error(`Part type ${name} already exists!`);
+      } else if (ot.description === description) {
+        throw new Error("'name' and 'description' are the same: Nothing to update.");
+      }
+    }
+  }
   
   return await prisma.partType.update({
     ...query,
