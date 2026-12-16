@@ -73,6 +73,10 @@ export async function update(
   number: number | undefined,
   query: object): Promise<Part> {
   
+  if (!(name || description || number)) {
+    throw new Error("'name', 'description', and 'number' are undefined: Nothing to update.");
+  }
+    
   return await prisma.part.update({
     ...query,
     where: {
